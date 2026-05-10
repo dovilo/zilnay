@@ -1,0 +1,11 @@
+[project]
+name = "zilnay"
+version = "0.1.0"
+description = "A modular AI agent chat application with CLI and web interfaces"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends._legacy:_Backend"

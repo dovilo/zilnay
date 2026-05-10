@@ -1,0 +1,44 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the complete Zilnay AI Agent Chat project with modular architecture, CLI interface, web UI, tool system, and tests. This is a greenfield Python project using only the standard library.",
+  "status": "in_progress",
+  "steps": [
+    "Create project root files: README.md with project description, architecture overview, and usage instructions; pyproject.toml with project metadata (no external dependencies); .gitignore for Python projects.",
+    "Create zilnay/__init__.py with package version and description.",
+    "Create zilnay/__main__.py as the entry point that parses CLI arguments (--mode cli|web, --port for web mode) and launches the appropriate interface.",
+    "Create zilnay/agent/__init__.py exporting the main Agent class.",
+    "Create zilnay/agent/base.py with the core Agent class using dataclasses. The agent should: maintain conversation history (list of Message dataclasses with role/content/timestamp), process user input through a pipeline, support registering tools, generate responses using a rule-based/template system (since no external AI API is available), and support system prompts for personality configuration.",
+    "Create zilnay/agent/memory.py with a ConversationMemory class that stores messages, supports context window limiting, and can serialize/deserialize to JSON for session persistence.",
+    "Create zilnay/agent/response.py with a ResponseEngine class that generates intelligent responses using pattern matching, keyword extraction, and contextual templates. Include capabilities like: greeting detection, question answering about the agent itself, echoing/rephrasing, topic tracking, and fallback responses. Make it extensible so a real LLM can be swapped in later.",
+    "Create zilnay/tools/__init__.py exporting the base Tool class and ToolRegistry.",
+    "Create zilnay/tools/base.py with an abstract Tool base class (using abc.ABC) that defines: name, description, parameters schema (as dict), and an execute() method. Also create a ToolRegistry class that manages available tools and dispatches calls.",
+    "Create zilnay/tools/calculator.py - a sample tool that performs basic math operations (add, subtract, multiply, divide). Demonstrates the tool pattern.",
+    "Create zilnay/tools/datetime_tool.py - a sample tool that provides current date/time information. Demonstrates tool pattern.",
+    "Create zilnay/tools/notes.py - a sample tool that can save and retrieve notes (in-memory). Demonstrates stateful tools.",
+    "Create zilnay/ui/__init__.py.",
+    "Create zilnay/ui/cli.py with an async CLI chat interface using asyncio. Features: colored output using ANSI codes, command prefix (/) for special commands like /help /quit /tools /history /clear /save /load, tool invocation detection (when user asks to calculate something, use the calculator tool, etc.), session save/load to JSON files.",
+    "Create zilnay/ui/web.py with a simple web-based chat UI using http.server from stdlib. Serve a single HTML page with embedded CSS/JS that provides: a chat message display area, an input box, send button, and uses fetch() to POST messages to the server and receive responses as JSON. The server handles POST /api/chat for messages and GET / for the HTML page.",
+    "Create tests/__init__.py.",
+    "Create tests/test_agent.py with pytest tests for the Agent class: test initialization, test message processing, test conversation history, test tool registration.",
+    "Create tests/test_memory.py with tests for ConversationMemory: test add message, test context window limiting, test serialization/deserialization.",
+    "Create tests/test_tools.py with tests for the tool system: test calculator tool execution, test datetime tool, test notes tool, test tool registry dispatch.",
+    "Create tests/test_response.py with tests for the ResponseEngine: test greeting detection, test question handling, test fallback responses.",
+    "Create tests/conftest.py with shared pytest fixtures: a pre-configured agent, sample conversation history, registered tools."
+  ],
+  "acceptance_criteria": [
+    "python3 -m py_compile zilnay/__init__.py succeeds for all modules (no syntax errors)",
+    "python3 -m pytest tests/ -v passes all tests",
+    "python3 -m zilnay --help shows usage information",
+    "python3 -c 'from zilnay.agent import Agent; a = Agent(); print(a.process_message(\"hello\"))' produces a greeting response",
+    "python3 -c 'from zilnay.tools.calculator import CalculatorTool; t = CalculatorTool(); print(t.execute({\"operation\": \"add\", \"a\": 2, \"b\": 3}))' returns 5",
+    "The project uses ZERO external dependencies - only Python standard library"
+  ],
+  "verification": [
+    "python3 -m py_compile zilnay/__init__.py && python3 -m py_compile zilnay/__main__.py && python3 -m py_compile zilnay/agent/base.py && python3 -m py_compile zilnay/agent/memory.py && python3 -m py_compile zilnay/agent/response.py && python3 -m py_compile zilnay/tools/base.py && python3 -m py_compile zilnay/tools/calculator.py && python3 -m py_compile zilnay/tools/datetime_tool.py && python3 -m py_compile zilnay/tools/notes.py && python3 -m py_compile zilnay/ui/cli.py && python3 -m py_compile zilnay/ui/web.py",
+    "python3 -m pytest tests/ -v",
+    "python3 -m zilnay --help"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
