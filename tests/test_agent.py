@@ -110,5 +110,28 @@ class TestAgentToolRegistration(unittest.TestCase):
         self.assertIsInstance(response, str)
 
 
+class TestAgentCalculatorErrorHandling(unittest.TestCase):
+    """Test that calculator errors are handled gracefully without crashing."""
+
+    def setUp(self):
+        self.agent = _make_agent()
+
+    def test_calculate_division_by_zero(self):
+        """Division by zero via 'calculate' keyword should return error string, not crash."""
+        response = self.agent.process_message("calculate 5 / 0")
+        self.assertIsInstance(response, str)
+        self.assertGreater(len(response), 0)
+        # Should not contain "The result is" since it's an error
+        self.assertNotIn("The result is", response)
+
+    def test_bare_expression_division_by_zero(self):
+        """Division by zero via bare expression should return error string, not crash."""
+        response = self.agent.process_message("5 / 0")
+        self.assertIsInstance(response, str)
+        self.assertGreater(len(response), 0)
+        # Should not contain "The result is" since it's an error
+        self.assertNotIn("The result is", response)
+
+
 if __name__ == "__main__":
     unittest.main()

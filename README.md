@@ -60,6 +60,8 @@ The agent can detect when you want to use a tool:
 - "what time is it" - Uses the datetime tool
 - "save a note titled hello with content world" - Uses the notes tool
 
+> **Note:** Notes are stored in memory only and will be lost when the application exits.
+
 ## Development
 
 ### Running Tests

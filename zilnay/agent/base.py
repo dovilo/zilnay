@@ -76,6 +76,8 @@ class Agent:
             result = self.tool_registry.execute("calculator", {
                 "operation": operation, "a": a, "b": b
             })
+            if "error" in result:
+                return result["error"]
             return f"The result is {result['result']}"
 
         # DateTime detection
@@ -112,6 +114,8 @@ class Agent:
             if add_match:
                 a, b = float(add_match.group(1)), float(add_match.group(2))
                 result = self.tool_registry.execute("calculator", {"operation": "add", "a": a, "b": b})
+                if "error" in result:
+                    return result["error"]
                 return f"The result is {result['result']}"
             return "I can help with calculations. Please provide an expression like 'calculate 2 + 3'."
 
@@ -121,6 +125,8 @@ class Agent:
         op_map = {"+": "add", "-": "subtract", "*": "multiply", "/": "divide"}
         operation = op_map.get(op, "add")
         result = self.tool_registry.execute("calculator", {"operation": operation, "a": a, "b": b})
+        if "error" in result:
+            return result["error"]
         return f"The result is {result['result']}"
 
     def _handle_save_note(self, text: str) -> Optional[str]:
